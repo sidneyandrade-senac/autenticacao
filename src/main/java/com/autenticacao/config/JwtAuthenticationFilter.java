@@ -4,6 +4,7 @@ import com.autenticacao.service.UsuarioService;
 import com.autenticacao.util.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,17 +31,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, 
                                   @NonNull FilterChain filterChain) throws ServletException, IOException {
         
-        final String authorizationHeader = request.getHeader("Authorization");
-        
         String username = null;
         String jwt = null;
         
-        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
-            jwt = authorizationHeader.substring(7);
-            try {
-                username = jwtUtil.extractUsername(jwt);
-            } catch (Exception e) {
-                logger.error("Erro ao extrair username do token JWT", e);
+        // Obter token do cookie httpOnly
+        if (request.getCookies() != null) {
+            for (Cookie cookie : request.getCookies()) {
+                if ("token".equals(cookie.getName())) {
+                    jwt = cookie.getValue();
+                    try {
+                        username = jwtUtil.extractUsername(jwt);
+                    } catch (Exception e) {
+                        logger.error("Erro ao extrair username do token JWT do cookie", e);
+                    }
+                    break;
+                }
             }
         }
         
