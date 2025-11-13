@@ -1,26 +1,26 @@
-# ?? Roteiro de Testes - Sistema de AutenticaÁ„o e Gerenciamento de Clientes
+# üß™ Roteiro de Testes - Sistema de Autentica√ß√£o e Gerenciamento de Clientes
 
 Este documento fornece um guia passo a passo para testar todas as funcionalidades do sistema.
 
-## ?? PrÈ-requisitos
+## üìã Pr√©-requisitos
 
-### Software Necess·rio
-- ? Java 21
-- ? MySQL 8.0 (ou usar H2 para testes r·pidos)
-- ? Postman, Insomnia ou similar para testes de API
-- ? Maven (incluÌdo no projeto via wrapper)
+### Software Necess√°rio
+- ‚úÖ Java 21
+- ‚úÖ MySQL 8.0 (ou usar H2 para testes r√°pidos)
+- ‚úÖ Postman, Insomnia ou similar para testes de API
+- ‚úÖ Maven (inclu√≠do no projeto via wrapper)
 
-### ConfiguraÁ„o do Banco de Dados
+### Configura√ß√£o do Banco de Dados
 ```sql
 -- 1. Criar schema no MySQL
 CREATE SCHEMA veiculos;
 
--- 2. Configurar usu·rio e senha
+-- 2. Configurar usu√°rio e senha
 -- User: root
 -- Password: root
 ```
 
-## ?? Passo 1: Executar a AplicaÁ„o
+## üöÄ Passo 1: Executar a Aplica√ß√£o
 
 ### 1.1 Compilar o Projeto
 ```bash
@@ -28,24 +28,24 @@ cd c:\SENAC\Projeto\autenticacao
 .\mvnw.cmd clean compile
 ```
 
-### 1.2 Executar Testes Unit·rios
+### 1.2 Executar Testes Unit√°rios
 ```bash
 .\mvnw.cmd test
 ```
 
-### 1.3 Iniciar a AplicaÁ„o
+### 1.3 Iniciar a Aplica√ß√£o
 ```bash
 .\mvnw.cmd spring-boot:run
 ```
 
-**? VerificaÁ„o:** A aplicaÁ„o deve iniciar na porta 8080 e exibir no console:
+**‚úÖ Verifica√ß√£o:** A aplica√ß√£o deve iniciar na porta 8080 e exibir no console:
 ```
 Started AutenticacaoApplication in X.XX seconds
 ```
 
-## ?? Passo 2: Testar AutenticaÁ„o
+## üîê Passo 2: Testar Autentica√ß√£o
 
-### 2.1 Login com Usu·rio Admin
+### 2.1 Login com Usu√°rio Admin
 
 **Endpoint:** `POST http://localhost:8080/api/v1/public/auth/login`
 
@@ -62,13 +62,13 @@ Content-Type: application/json
 }
 ```
 
-**? Resposta Esperada (Status 200):**
+**‚úÖ Resposta Esperada (Status 200):**
 ```json
 {
   "status": 200,
   "mensagem": "Login realizado com sucesso",
   "dados": {
-    "token": "eyJhbGciOiJIUzI1NiJ9...",
+    "token": null,
     "type": "Bearer",
     "username": "admin",
     "role": "ADMIN"
@@ -77,9 +77,9 @@ Content-Type: application/json
 }
 ```
 
-**?? AÁ„o:** Copie o `token` da resposta para usar nos prÛximos testes.
+**üìù A√ß√£o:** O token est√° no cookie `Set-Cookie: token=...` (httpOnly)
 
-### 2.2 Login com Usu·rio Comum
+### 2.2 Login com Usu√°rio Comum
 
 **Endpoint:** `POST http://localhost:8080/api/v1/public/auth/login`
 
@@ -96,13 +96,13 @@ Content-Type: application/json
 }
 ```
 
-**? Resposta Esperada (Status 200):**
+**‚úÖ Resposta Esperada (Status 200):**
 ```json
 {
   "status": 200,
   "mensagem": "Login realizado com sucesso",
   "dados": {
-    "token": "eyJhbGciOiJIUzI1NiJ9...",
+    "token": null,
     "type": "Bearer",
     "username": "usuario",
     "role": "USER"
@@ -111,7 +111,7 @@ Content-Type: application/json
 }
 ```
 
-### 2.3 Teste de Credenciais Inv·lidas
+### 2.3 Teste de Credenciais Inv√°lidas
 
 **Endpoint:** `POST http://localhost:8080/api/v1/public/auth/login`
 
@@ -123,7 +123,7 @@ Content-Type: application/json
 }
 ```
 
-**? Resposta Esperada (Status 401):**
+**‚ùå Resposta Esperada (Status 401):**
 ```json
 {
   "status": 401,
@@ -133,9 +133,28 @@ Content-Type: application/json
 }
 ```
 
-## ?? Passo 3: Testar Gerenciamento de Clientes (ADMIN)
+### 2.4 Logout
 
-**?? Nota:** Use o token do usu·rio ADMIN para todos os testes desta seÁ„o.
+**Endpoint:** `POST http://localhost:8080/api/v1/public/auth/logout`
+
+**Headers:**
+```
+Cookie: token=SEU_TOKEN_AQUI
+```
+
+**‚úÖ Resposta Esperada (Status 200):**
+```json
+{
+  "status": 200,
+  "mensagem": "Logout realizado com sucesso",
+  "dados": null,
+  "timestamp": "2025-11-05T10:30:00"
+}
+```
+
+## üìä Passo 3: Testar Gerenciamento de Clientes (ADMIN)
+
+**‚ö†Ô∏è Nota:** O cookie com token deve ser enviado automaticamente em todas as requisi√ß√µes.
 
 ### 3.1 Criar Cliente
 
@@ -144,13 +163,13 @@ Content-Type: application/json
 **Headers:**
 ```
 Content-Type: application/json
-Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
+Cookie: token=SEU_TOKEN_ADMIN_AQUI
 ```
 
 **Body:**
 ```json
 {
-  "nome": "Jo„o Silva",
+  "nome": "Jo√£o Silva",
   "email": "joao.silva@email.com",
   "telefone": "11987654321",
   "cpf": "12345678901",
@@ -158,14 +177,14 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 201):**
+**‚úÖ Resposta Esperada (Status 201):**
 ```json
 {
   "status": 200,
   "mensagem": "Cliente criado com sucesso",
   "dados": {
     "id": 1,
-    "nome": "Jo„o Silva",
+    "nome": "Jo√£o Silva",
     "email": "joao.silva@email.com",
     "telefone": "11987654321",
     "cpf": "12345678901",
@@ -190,7 +209,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 201):**
+**‚úÖ Resposta Esperada (Status 201):**
 ```json
 {
   "status": 200,
@@ -222,7 +241,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 400):**
+**‚ùå Resposta Esperada (Status 400):**
 ```json
 {
   "status": 400,
@@ -245,7 +264,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 400):**
+**‚ùå Resposta Esperada (Status 400):**
 ```json
 {
   "status": 400,
@@ -255,7 +274,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-### 3.5 Teste de ValidaÁ„o de Campos
+### 3.5 Teste de Valida√ß√£o de Campos
 
 **Endpoint:** `POST http://localhost:8080/api/v1/clientes`
 
@@ -268,7 +287,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 400):**
+**‚ùå Resposta Esperada (Status 400):**
 ```json
 {
   "status": 400,
@@ -282,16 +301,16 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-### 3.6 Listar Clientes com PaginaÁ„o
+### 3.6 Listar Clientes com Pagina√ß√£o
 
 **Endpoint:** `GET http://localhost:8080/api/v1/clientes?page=0&size=10&sortBy=nome&sortDir=asc`
 
 **Headers:**
 ```
-Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
+Cookie: token=SEU_TOKEN_ADMIN_AQUI
 ```
 
-**? Resposta Esperada (Status 200):**
+**‚úÖ Resposta Esperada (Status 200):**
 ```json
 {
   "status": 200,
@@ -300,7 +319,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
     "content": [
       {
         "id": 1,
-        "nome": "Jo„o Silva",
+        "nome": "Jo√£o Silva",
         "email": "joao.silva@email.com",
         "telefone": "11987654321",
         "cpf": "12345678901",
@@ -328,17 +347,17 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 
 **Headers:**
 ```
-Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
+Cookie: token=SEU_TOKEN_ADMIN_AQUI
 ```
 
-**? Resposta Esperada (Status 200):**
+**‚úÖ Resposta Esperada (Status 200):**
 ```json
 {
   "status": 200,
   "mensagem": "Cliente encontrado",
   "dados": {
     "id": 1,
-    "nome": "Jo„o Silva",
+    "nome": "Jo√£o Silva",
     "email": "joao.silva@email.com",
     "telefone": "11987654321",
     "cpf": "12345678901",
@@ -354,7 +373,7 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 
 **Endpoint:** `GET http://localhost:8080/api/v1/clientes/999`
 
-**? Resposta Esperada (Status 400):**
+**‚ùå Resposta Esperada (Status 400):**
 ```json
 {
   "status": 400,
@@ -371,13 +390,13 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 **Headers:**
 ```
 Content-Type: application/json
-Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
+Cookie: token=SEU_TOKEN_ADMIN_AQUI
 ```
 
 **Body:**
 ```json
 {
-  "nome": "Jo„o Silva Santos",
+  "nome": "Jo√£o Silva Santos",
   "email": "joao.santos@email.com",
   "telefone": "11999888777",
   "cpf": "12345678901",
@@ -385,14 +404,14 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 200):**
+**‚úÖ Resposta Esperada (Status 200):**
 ```json
 {
   "status": 200,
   "mensagem": "Cliente atualizado com sucesso",
   "dados": {
     "id": 1,
-    "nome": "Jo„o Silva Santos",
+    "nome": "Jo√£o Silva Santos",
     "email": "joao.santos@email.com",
     "telefone": "11999888777",
     "cpf": "12345678901",
@@ -410,10 +429,10 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 
 **Headers:**
 ```
-Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
+Cookie: token=SEU_TOKEN_ADMIN_AQUI
 ```
 
-**? Resposta Esperada (Status 200):**
+**‚úÖ Resposta Esperada (Status 200):**
 ```json
 {
   "status": 200,
@@ -423,9 +442,9 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 }
 ```
 
-## ?? Passo 4: Testar Permissıes de Usu·rio Comum (USER)
+## üë§ Passo 4: Testar Permiss√µes de Usu√°rio Comum (USER)
 
-**?? Nota:** Use o token do usu·rio comum para todos os testes desta seÁ„o.
+**‚ö†Ô∏è Nota:** Use o cookie de token do usu√°rio comum para todos os testes desta se√ß√£o.
 
 ### 4.1 Listar Clientes (Permitido)
 
@@ -433,10 +452,10 @@ Authorization: Bearer SEU_TOKEN_ADMIN_AQUI
 
 **Headers:**
 ```
-Authorization: Bearer SEU_TOKEN_USER_AQUI
+Cookie: token=SEU_TOKEN_USER_AQUI
 ```
 
-**? Resposta Esperada (Status 200):** Lista de clientes ativos
+**‚úÖ Resposta Esperada (Status 200):** Lista de clientes ativos
 
 ### 4.2 Buscar Cliente por ID (Permitido)
 
@@ -444,10 +463,10 @@ Authorization: Bearer SEU_TOKEN_USER_AQUI
 
 **Headers:**
 ```
-Authorization: Bearer SEU_TOKEN_USER_AQUI
+Cookie: token=SEU_TOKEN_USER_AQUI
 ```
 
-**? Resposta Esperada (Status 200):** Dados do cliente
+**‚úÖ Resposta Esperada (Status 200):** Dados do cliente
 
 ### 4.3 Criar Cliente (Negado)
 
@@ -456,7 +475,7 @@ Authorization: Bearer SEU_TOKEN_USER_AQUI
 **Headers:**
 ```
 Content-Type: application/json
-Authorization: Bearer SEU_TOKEN_USER_AQUI
+Cookie: token=SEU_TOKEN_USER_AQUI
 ```
 
 **Body:**
@@ -468,7 +487,7 @@ Authorization: Bearer SEU_TOKEN_USER_AQUI
 }
 ```
 
-**? Resposta Esperada (Status 403):**
+**‚ùå Resposta Esperada (Status 403):**
 ```json
 {
   "status": 403,
@@ -482,28 +501,28 @@ Authorization: Bearer SEU_TOKEN_USER_AQUI
 
 **Endpoint:** `PUT http://localhost:8080/api/v1/clientes/1`
 
-**? Resposta Esperada (Status 403):** Acesso negado
+**‚ùå Resposta Esperada (Status 403):** Acesso negado
 
 ### 4.5 Desativar Cliente (Negado)
 
 **Endpoint:** `DELETE http://localhost:8080/api/v1/clientes/1`
 
-**? Resposta Esperada (Status 403):** Acesso negado
+**‚ùå Resposta Esperada (Status 403):** Acesso negado
 
-## ?? Passo 5: Testar Acesso sem Token
+## üö´ Passo 5: Testar Acesso sem Token
 
 ### 5.1 Tentar Acessar Endpoint Protegido
 
 **Endpoint:** `GET http://localhost:8080/api/v1/clientes`
 
-**Headers:** (Sem Authorization)
+**Headers:** (Sem Cookie)
 
-**? Resposta Esperada (Status 401):** Acesso n„o autorizado
+**‚ùå Resposta Esperada (Status 401):** Acesso n√£o autorizado
 
-## ?? Passo 6: Testar ExpiraÁ„o de Token
+## ‚è∞ Passo 6: Testar Expira√ß√£o de Token
 
-### 6.1 Aguardar ExpiraÁ„o
-**?? Nota:** O token expira em 24 horas. Para teste r·pido, vocÍ pode alterar a configuraÁ„o `app.jwt.expiration` para um valor menor (ex: 60000 = 1 minuto).
+### 6.1 Aguardar Expira√ß√£o
+**‚ö†Ô∏è Nota:** O token expira em 24 horas. Para teste r√°pido, voc√™ pode alterar a configura√ß√£o `app.jwt.expiration` para um valor menor (ex: 60000 = 1 minuto).
 
 ### 6.2 Usar Token Expirado
 
@@ -511,15 +530,15 @@ Authorization: Bearer SEU_TOKEN_USER_AQUI
 
 **Headers:**
 ```
-Authorization: Bearer TOKEN_EXPIRADO
+Cookie: token=TOKEN_EXPIRADO
 ```
 
-**? Resposta Esperada (Status 401):** Token inv·lido ou expirado
+**‚ùå Resposta Esperada (Status 401):** Token inv√°lido ou expirado
 
-## ?? Passo 7: Testar CORS
+## üåê Passo 7: Testar CORS
 
 ### 7.1 Verificar Headers CORS
-Execute a aplicaÁ„o e faÁa uma requisiÁ„o do frontend na porta 3000. Os headers CORS devem estar presentes:
+Execute a aplica√ß√£o e fa√ßa uma requisi√ß√£o do frontend na porta 3000. Os headers CORS devem estar presentes:
 
 ```
 Access-Control-Allow-Origin: http://localhost:3000
@@ -528,40 +547,40 @@ Access-Control-Allow-Headers: *
 Access-Control-Allow-Credentials: true
 ```
 
-## ?? Passo 8: Cen·rios de Teste Completos
+## üéØ Passo 8: Cen√°rios de Teste Completos
 
 ### 8.1 Fluxo Completo Admin
-1. ? Login como admin
-2. ? Criar 3 clientes
-3. ? Listar clientes com paginaÁ„o
-4. ? Editar um cliente
-5. ? Buscar cliente por ID
-6. ? Desativar um cliente
-7. ? Verificar que cliente desativado n„o aparece na listagem
+1. ‚úÖ Login como admin
+2. ‚úÖ Criar 3 clientes
+3. ‚úÖ Listar clientes com pagina√ß√£o
+4. ‚úÖ Editar um cliente
+5. ‚úÖ Buscar cliente por ID
+6. ‚úÖ Desativar um cliente
+7. ‚úÖ Verificar que cliente desativado n√£o aparece na listagem
 
 ### 8.2 Fluxo Completo User
-1. ? Login como usu·rio comum
-2. ? Listar clientes (apenas visualizaÁ„o)
-3. ? Buscar cliente por ID
-4. ? Tentar criar cliente (deve falhar)
-5. ? Tentar editar cliente (deve falhar)
-6. ? Tentar desativar cliente (deve falhar)
+1. ‚úÖ Login como usu√°rio comum
+2. ‚úÖ Listar clientes (apenas visualiza√ß√£o)
+3. ‚úÖ Buscar cliente por ID
+4. ‚ùå Tentar criar cliente (deve falhar)
+5. ‚ùå Tentar editar cliente (deve falhar)
+6. ‚ùå Tentar desativar cliente (deve falhar)
 
-### 8.3 Fluxo de ValidaÁıes
-1. ? Tentar criar cliente com email duplicado
-2. ? Tentar criar cliente com CPF duplicado
-3. ? Tentar criar cliente com dados inv·lidos
-4. ? Verificar mensagens de erro apropriadas
+### 8.3 Fluxo de Valida√ß√µes
+1. ‚ùå Tentar criar cliente com email duplicado
+2. ‚ùå Tentar criar cliente com CPF duplicado
+3. ‚ùå Tentar criar cliente com dados inv√°lidos
+4. ‚úÖ Verificar mensagens de erro apropriadas
 
-## ?? Comandos ⁄teis para Debugging
+## üîß Comandos √öteis para Debugging
 
-### Verificar Logs da AplicaÁ„o
+### Verificar Logs da Aplica√ß√£o
 ```bash
-# Os logs aparecem no console onde a aplicaÁ„o est· executando
-# Procure por linhas com "ERROR", "WARN" ou exceÁıes
+# Os logs aparecem no console onde a aplica√ß√£o est√° executando
+# Procure por linhas com "ERROR", "WARN" ou exce√ß√µes
 ```
 
-### Reiniciar AplicaÁ„o
+### Reiniciar Aplica√ß√£o
 ```bash
 # Para parar: Ctrl+C no terminal
 # Para iniciar novamente:
@@ -576,32 +595,33 @@ SELECT * FROM usuario;
 SELECT * FROM cliente;
 ```
 
-## ? Checklist de Testes
+## ‚úÖ Checklist de Testes
 
-### AutenticaÁ„o
+### Autentica√ß√£o
 - [ ] Login admin com sucesso
-- [ ] Login usu·rio com sucesso
-- [ ] Login com credenciais inv·lidas
+- [ ] Login usu√°rio com sucesso
+- [ ] Login com credenciais inv√°lidas
+- [ ] Logout com sucesso
 - [ ] Acesso sem token
 - [ ] Token expirado
 
 ### CRUD Clientes (Admin)
 - [ ] Criar cliente com todos os campos
-- [ ] Criar cliente apenas com campos obrigatÛrios
-- [ ] Listar clientes com paginaÁ„o
+- [ ] Criar cliente apenas com campos obrigat√≥rios
+- [ ] Listar clientes com pagina√ß√£o
 - [ ] Buscar cliente por ID
 - [ ] Editar cliente
 - [ ] Desativar cliente
 - [ ] Buscar cliente inexistente
 
-### ValidaÁıes
+### Valida√ß√µes
 - [ ] Email duplicado
 - [ ] CPF duplicado
-- [ ] Campos obrigatÛrios
+- [ ] Campos obrigat√≥rios
 - [ ] Formato de email
 - [ ] Formato de CPF
 
-### Permissıes (User)
+### Permiss√µes (User)
 - [ ] Listar clientes (permitido)
 - [ ] Buscar por ID (permitido)
 - [ ] Criar cliente (negado)
@@ -610,19 +630,40 @@ SELECT * FROM cliente;
 
 ### CORS
 - [ ] Headers CORS corretos
-- [ ] RequisiÁıes do frontend (porta 3000)
+- [ ] Requisi√ß√µes do frontend (porta 3000)
 
-## ?? Resultado Esperado
+## üéâ Resultado Esperado
 
-ApÛs executar todos os testes, vocÍ deve ter verificado:
+Ap√≥s executar todos os testes, voc√™ deve ter verificado:
 
-1. ? **AutenticaÁ„o JWT funcionando**
-2. ? **Controle de acesso por roles**
-3. ? **CRUD completo para administradores**
-4. ? **RestriÁıes para usu·rios comuns**
-5. ? **ValidaÁıes de dados**
-6. ? **PaginaÁ„o**
-7. ? **Tratamento de erros**
-8. ? **CORS configurado**
+1. ‚úÖ **Autentica√ß√£o JWT com Cookie httpOnly funcionando**
+2. ‚úÖ **Controle de acesso por roles**
+3. ‚úÖ **CRUD completo para administradores**
+4. ‚úÖ **Restri√ß√µes para usu√°rios comuns**
+5. ‚úÖ **Valida√ß√µes de dados**
+6. ‚úÖ **Pagina√ß√£o**
+7. ‚úÖ **Tratamento de erros**
+8. ‚úÖ **CORS configurado**
 
-**?? Sistema 100% funcional e testado!**
+**üéä Sistema 100% funcional e testado!**
+
+---
+
+## üìù Como Evitar Corrup√ß√£o de Encoding
+
+### No VS Code:
+1. Abra **Settings** (Ctrl+,)
+2. Procure por "encoding"
+3. Configure: `"files.encoding": "utf8"`
+4. Configure: `"files.autoGuessEncoding": false`
+
+### Ao Salvar Arquivos:
+- **Sempre use UTF-8** (sem BOM)
+- No VS Code: canto inferior direito mostra o encoding
+- Se aparecer "UTF-8 with BOM", clique e escolha "UTF-8"
+
+### Ao Criar Arquivos via PowerShell:
+```powershell
+# Use sempre -Encoding UTF8
+[System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($false))
+```

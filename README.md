@@ -1,92 +1,121 @@
-# Sistema de Autenticação e Gerenciamento de Clientes
+# ?? Sistema de Autentica??o e Gerenciamento de Clientes
 
-Este é um sistema completo de autenticação e gerenciamento de clientes desenvolvido com Spring Boot, seguindo as melhores práticas de desenvolvimento e arquitetura MVC.
+Este ? um sistema completo de autentica??o e gerenciamento de clientes desenvolvido com Spring Boot, seguindo as melhores pr?ticas de desenvolvimento e arquitetura MVC.
 
-## ?? Funcionalidades
+---
 
-### ?? Autenticação e Autorização
+## ? Funcionalidades
+
+### ?? Autentica??o e Autoriza??o
 - Login com JWT (JSON Web Token)
+- **Cookie httpOnly** para m?xima seguran?a
 - Controle de acesso baseado em roles (ADMIN/USER)
-- Autenticação stateless com Spring Security
+- Autentica??o stateless com Spring Security
+- Logout com remo??o de cookie
 
 ### ?? Gerenciamento de Clientes
 - **ADMIN**: Pode criar, editar, visualizar e desativar clientes
 - **USER**: Pode apenas visualizar clientes
-- Validação de CPF e Email únicos
-- Paginação na listagem de clientes
+- Valida??o de CPF e Email ?nicos
+- Pagina??o na listagem de clientes
+- Soft delete (desativa??o l?gica)
+
+---
 
 ## ??? Tecnologias Utilizadas
 
-- **Java 21**
-- **Spring Boot 3.5.7**
-- **Spring Security**
-- **Spring Data JPA**
-- **MySQL 8.0**
-- **JWT (JSON Web Token)**
-- **Maven**
-- **JUnit 5**
-- **Mockito**
+- **Java 21** - Linguagem de programa??o
+- **Spring Boot 3.5.7** - Framework principal
+- **Spring Security** - Seguran?a e autentica??o
+- **Spring Data JPA** - Persist?ncia de dados
+- **MySQL 8.0** - Banco de dados relacional
+- **JJWT 0.12.6** - Gera??o e valida??o de JWT
+- **Maven** - Gerenciador de depend?ncias
+- **JUnit 5** - Framework de testes
+- **Mockito** - Mock para testes
+
+---
 
 ## ?? Estrutura do Projeto
 
 ```
 src/
-??? main/
-?   ??? java/com/autenticacao/
-?   ?   ??? config/           # Configurações (Security, CORS, JWT)
-?   ?   ??? controller/       # Controllers REST
-?   ?   ??? dto/             # Data Transfer Objects
-?   ?   ??? entity/          # Entidades JPA
-?   ?   ??? enums/           # Enumerações
-?   ?   ??? exception/       # Tratamento de exceções
-?   ?   ??? repository/      # Repositories JPA
-?   ?   ??? service/         # Serviços de negócio
-?   ?   ??? util/            # Utilitários (JWT)
-?   ??? resources/
-?       ??? application.properties
-?       ??? data.sql         # Script de inicialização
-??? test/                    # Testes unitários e integração
+ÃÄÄ main/
+³   ÃÄÄ java/com/autenticacao/
+³   ³   ÃÄÄ config/           # Configura??es (Security, CORS, JWT)
+³   ³   ÃÄÄ controller/       # Controllers REST
+³   ³   ÃÄÄ dto/             # Data Transfer Objects
+³   ³   ÃÄÄ entity/          # Entidades JPA
+³   ³   ÃÄÄ enums/           # Enumera??es
+³   ³   ÃÄÄ exception/       # Tratamento de exce??es
+³   ³   ÃÄÄ repository/      # Repositories JPA
+³   ³   ÃÄÄ service/         # Servi?os de neg?cio
+³   ³   ÀÄÄ util/            # Utilit?rios (JWT)
+³   ÀÄÄ resources/
+³       ÃÄÄ application.properties
+³       ÀÄÄ data.sql         # Script de inicializa??o
+ÃÄÄ test/                    # Testes unit?rios e integra??o
+ÀÄÄ doc/                     # ?? Documenta??o completa
+    ÃÄÄ README.md            # ?ndice da documenta??o
+    ÃÄÄ FRONTEND.md          # Guia de integra??o frontend
+    ÃÄÄ ROTEIRO_TESTES.md    # Roteiro completo de testes
+    ÀÄÄ JWT_HMAC_vs_RSA.md   # Compara??o de algoritmos
 ```
+
+---
 
 ## ?? Como Executar
 
-### Pré-requisitos
-- Java 21
-- MySQL 8.0
-- Maven 3.6+
+### Pr?-requisitos
+- ? Java 21
+- ?? MySQL 8.0
+- ?? Maven 3.6+
 
-### Configuração do Banco de Dados
-1. Crie um schema chamado `veiculos` no MySQL
-2. Configure as credenciais no `application.properties`:
-   - Usuário: `root`
-   - Senha: `root`
+### Configura??o do Banco de Dados
+```sql
+-- 1. Criar schema no MySQL
+CREATE SCHEMA veiculos;
 
-### Executando a Aplicação
-```bash
-# Clone o repositório
-git clone [URL_DO_REPOSITORIO]
-
-# Navegue até o diretório do projeto
-cd autenticacao
-
-# Execute a aplicação
-mvn spring-boot:run
+-- 2. Configurar credenciais no application.properties
+-- User: root
+-- Password: root
 ```
 
-A aplicação estará disponível em: `http://localhost:8080`
+### Executando a Aplica??o
+```bash
+# Clone o reposit?rio
+git clone https://github.com/sidneyandrade-senac/autenticacao.git
 
-## ?? Usuários Padrão
+# Navegue at? o diret?rio do projeto
+cd autenticacao
 
-O sistema vem com dois usuários pré-configurados:
+# Compile o projeto
+.\mvnw.cmd clean compile
 
-| Username | Senha    | Role  |
-|----------|----------|-------|
-| admin    | admin123 | ADMIN |
-| usuario  | admin123 | USER  |
+# Execute a aplica??o
+.\mvnw.cmd spring-boot:run
+```
+
+A aplica??o estar? dispon?vel em: `http://localhost:8080`
+
+---
+
+## ?? Usu?rios Padr?o
+
+O sistema vem com dois usu?rios pr?-configurados:
+
+| Username | Senha    | Role  | Permiss?es |
+|----------|----------|-------|------------|
+| `admin`    | `admin123` | ADMIN | Todas (CRUD completo) |
+| `usuario`  | `admin123` | USER  | Apenas leitura |
+
+---
 
 ## ?? API Endpoints
 
-### Autenticação
+### ?? Autentica??o
+
+#### Login
 ```http
 POST /api/v1/public/auth/login
 Content-Type: application/json
@@ -97,84 +126,132 @@ Content-Type: application/json
 }
 ```
 
-### Clientes (Requer Autenticação)
+**Resposta:**
+```json
+{
+  "status": 200,
+  "mensagem": "Login realizado com sucesso",
+  "dados": {
+    "token": null,
+    "type": "Bearer",
+    "username": "admin",
+    "role": "ADMIN"
+  },
+  "timestamp": "2025-11-13T10:30:00"
+}
+```
+**Nota:** O token ? enviado no cookie `Set-Cookie: token=...` (httpOnly)
+
+#### Logout
 ```http
-# Listar clientes (ADMIN/USER)
+POST /api/v1/public/auth/logout
+Cookie: token=SEU_TOKEN_AQUI
+```
+
+### ?? Clientes (Requer Autentica??o)
+
+**Nota:** O cookie com token ? enviado automaticamente pelo navegador.
+
+#### Listar Clientes (ADMIN/USER)
+```http
 GET /api/v1/clientes?page=0&size=10&sortBy=nome&sortDir=asc
-Authorization: Bearer [TOKEN]
+Cookie: token=SEU_TOKEN_AQUI
+```
 
-# Buscar cliente por ID (ADMIN/USER)
+#### Buscar Cliente por ID (ADMIN/USER)
+```http
 GET /api/v1/clientes/{id}
-Authorization: Bearer [TOKEN]
+Cookie: token=SEU_TOKEN_AQUI
+```
 
-# Criar cliente (ADMIN)
+#### Criar Cliente (ADMIN)
+```http
 POST /api/v1/clientes
-Authorization: Bearer [TOKEN]
+Cookie: token=SEU_TOKEN_AQUI
 Content-Type: application/json
 
 {
-  "nome": "João Silva",
+  "nome": "Jo?o Silva",
   "email": "joao@email.com",
   "cpf": "12345678901",
   "telefone": "11987654321",
   "endereco": "Rua das Flores, 123"
 }
+```
 
-# Editar cliente (ADMIN)
+#### Editar Cliente (ADMIN)
+```http
 PUT /api/v1/clientes/{id}
-Authorization: Bearer [TOKEN]
+Cookie: token=SEU_TOKEN_AQUI
 Content-Type: application/json
 
 {
-  "nome": "João Silva Atualizado",
+  "nome": "Jo?o Silva Atualizado",
   "email": "joao.novo@email.com",
   "cpf": "12345678901",
   "telefone": "11987654321",
   "endereco": "Rua das Flores, 456"
 }
-
-# Desativar cliente (ADMIN)
-DELETE /api/v1/clientes/{id}
-Authorization: Bearer [TOKEN]
 ```
+
+#### Desativar Cliente (ADMIN)
+```http
+DELETE /api/v1/clientes/{id}
+Cookie: token=SEU_TOKEN_AQUI
+```
+
+---
 
 ## ?? Executando Testes
 
 ```bash
 # Executar todos os testes
-mvn test
+.\mvnw.cmd test
 
-# Executar testes específicos
-mvn test -Dtest=ClienteServiceTest
-mvn test -Dtest=AuthControllerIntegrationTest
+# Executar testes espec?ficos
+.\mvnw.cmd test -Dtest=ClienteServiceTest
+.\mvnw.cmd test -Dtest=AuthControllerIntegrationTest
+
+# Executar testes com relat?rio de cobertura
+.\mvnw.cmd test jacoco:report
 ```
 
 ### Testes Implementados
 - ? Cadastro de cliente
 - ? Listar cliente pelo ID
 - ? Criar token JWT
-- ? Autenticar usuário
-- ? Validações de negócio
-- ? Testes de integração
+- ? Autenticar usu?rio
+- ? Valida??es de neg?cio
+- ? Testes de integra??o
 
-## ?? Segurança
+---
+
+## ?? Seguran?a
 
 ### JWT Configuration
-- **Chave Secreta**: SENAC
-- **Expiração**: 24 horas
-- **Algoritmo**: HMAC SHA-256
+- **Algoritmo**: HMAC SHA-256 (chave sim?trica)
+- **Armazenamento**: Cookie httpOnly (n?o acess?vel via JavaScript)
+- **Expira??o**: 24 horas (86400000 ms)
+- **Chave Secreta**: Configurada em `application.properties`
 
-### Validações
+### Valida??es
 - **CPF**: Formato e unicidade
-- **Email**: Formato e unicidade
-- **Campos obrigatórios**: Nome, email, CPF
-- **Campos opcionais**: Telefone, endereço
+- **Email**: Formato (@) e unicidade
+- **Campos obrigat?rios**: Nome, email, CPF
+- **Campos opcionais**: Telefone, endere?o
 
 ### CORS
-- **Origem permitida**: `http://localhost:3000`
-- **Métodos**: GET, POST, PUT, DELETE, OPTIONS
-- **Headers**: Todos permitidos
-- **Credentials**: Habilitado
+- **Origem permitida**: `http://localhost:*` (todas as portas)
+- **M?todos**: GET, POST, PUT, DELETE, OPTIONS
+- **Headers**: Todos permitidos (*)
+- **Credentials**: Habilitado (permite cookies)
+
+### Prote??o XSS
+- Cookie httpOnly impede acesso via JavaScript
+- React automaticamente escapa valores renderizados
+- Valida??o rigorosa de entrada de dados
+
+---
 
 ## ?? Modelo de Dados
 
@@ -202,57 +279,152 @@ CREATE TABLE cliente (
 );
 ```
 
-## ?? Padrões de Resposta da API
+---
 
-### Sucesso
+## ?? Padr?es de Resposta da API
+
+### Sucesso (2xx)
 ```json
 {
   "status": 200,
-  "mensagem": "Operação realizada com sucesso",
+  "mensagem": "Opera??o realizada com sucesso",
   "dados": { ... },
-  "timestamp": "2025-11-05T10:30:00"
+  "timestamp": "2025-11-13T10:30:00"
 }
 ```
 
-### Erro
+### Erro de Cliente (4xx)
 ```json
 {
   "status": 400,
-  "mensagem": "Erro na operação",
+  "mensagem": "Erro na opera??o",
   "dados": null,
-  "timestamp": "2025-11-05T10:30:00"
+  "timestamp": "2025-11-13T10:30:00"
 }
 ```
 
-### Erro de Validação
+### Erro de Valida??o (400)
 ```json
 {
   "status": 400,
-  "mensagem": "Dados inválidos",
+  "mensagem": "Dados inv?lidos",
   "dados": {
-    "campo1": "Mensagem de erro",
-    "campo2": "Outra mensagem de erro"
+    "nome": "Nome ? obrigat?rio",
+    "email": "Email deve ser v?lido"
   },
-  "timestamp": "2025-11-05T10:30:00"
+  "timestamp": "2025-11-13T10:30:00"
 }
 ```
+
+### Erro de Autentica??o (401)
+```json
+{
+  "status": 401,
+  "mensagem": "Credenciais inv?lidas",
+  "dados": null,
+  "timestamp": "2025-11-13T10:30:00"
+}
+```
+
+### Erro de Autoriza??o (403)
+```json
+{
+  "status": 403,
+  "mensagem": "Acesso negado",
+  "dados": null,
+  "timestamp": "2025-11-13T10:30:00"
+}
+```
+
+---
 
 ## ?? Tratamento de Erros
 
-O sistema possui tratamento global de exceções que retorna respostas padronizadas para:
-- Erros de validação (400)
-- Credenciais inválidas (401)
-- Acesso negado (403)
-- Recursos não encontrados (404)
-- Erros internos (500)
+O sistema possui tratamento global de exce??es (`GlobalExceptionHandler`) que retorna respostas padronizadas para:
 
-## ?? Documentação Adicional
+- ? Erros de valida??o (400 Bad Request)
+- ? Credenciais inv?lidas (401 Unauthorized)
+- ? Acesso negado (403 Forbidden)
+- ? Recursos n?o encontrados (404 Not Found)
+- ? Conflito de dados (409 Conflict)
+- ? Erros internos (500 Internal Server Error)
 
-Para mais informações sobre Spring Boot e suas funcionalidades:
+---
+
+## ?? Documenta??o Completa
+
+Este README fornece uma vis?o t?cnica do projeto. Para documenta??o completa e guias detalhados, acesse:
+
+?? **[doc/README.md](doc/README.md)** - ?ndice completo da documenta??o com:
+- ?? Guia de integra??o frontend (React, Vanilla JS)
+- ?? Roteiro completo de testes
+- ?? Compara??o HMAC vs RSA
+- ?? Tutoriais passo a passo
+- ? Checklists e refer?ncias
+
+---
+
+## ?? Refer?ncias Externas
+
+### Documenta??o Oficial
 - [Spring Boot Documentation](https://spring.io/projects/spring-boot)
 - [Spring Security Documentation](https://spring.io/projects/spring-security)
+- [Spring Data JPA Documentation](https://spring.io/projects/spring-data-jpa)
 - [JWT Documentation](https://jwt.io/introduction/)
+- [JJWT Library](https://github.com/jwtk/jjwt)
 
-## ????? Desenvolvedor
+### Ferramentas Recomendadas
+- [Postman](https://www.postman.com/) - Testar APIs REST
+- [MySQL Workbench](https://www.mysql.com/products/workbench/) - Gerenciar banco de dados
+- [IntelliJ IDEA](https://www.jetbrains.com/idea/) - IDE Java recomendada
+- [VS Code](https://code.visualstudio.com/) - Editor de c?digo
 
-Sistema desenvolvido seguindo as melhores práticas de desenvolvimento Java com Spring Boot.
+---
+
+## ?? Informa??es Acad?micas
+
+**Institui??o:** SENAC  
+**Disciplina:** Desenvolvimento de Aplica??es Web  
+**Objetivo:** Projeto educacional para aprendizado de:
+- Autentica??o JWT com Spring Boot
+- Cookie httpOnly para seguran?a
+- Spring Security e controle de acesso
+- Arquitetura REST API
+- Boas pr?ticas de desenvolvimento
+
+**Autor:** Sidney Andrade  
+**Ano:** 2025
+
+---
+
+## ?? Contribuindo
+
+Este ? um projeto educacional. Sugest?es e melhorias s?o bem-vindas!
+
+1. Fa?a um fork do projeto
+2. Crie uma branch (`git checkout -b feature/MinhaFeature`)
+3. Commit suas mudan?as (`git commit -m 'Adiciona MinhaFeature'`)
+4. Push para a branch (`git push origin feature/MinhaFeature`)
+5. Abra um Pull Request
+
+---
+
+## ?? Licen?a
+
+Este projeto ? de c?digo aberto para fins educacionais.
+
+---
+
+## ?? Suporte
+
+**Problemas ou d?vidas?**
+1. Consulte a [documenta??o completa](doc/README.md)
+2. Verifique o [roteiro de testes](doc/ROTEIRO_TESTES.md)
+3. Revise o [guia de troubleshooting](doc/FRONTEND.md#troubleshooting)
+4. Abra uma issue no GitHub
+
+---
+
+**?? Desenvolvido com ?? para aprendizado em Spring Boot!**
+
+**?? Projeto Educacional - SENAC**
